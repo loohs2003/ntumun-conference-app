@@ -1,11 +1,12 @@
-# NTUMUN Conference Webapp
-#### Description: A webapp for my school's Model United Nations. It aims to give delegations and those attending a convenient location to look for info of the event, and for secreteriat members to update the page easily so as to keep information timely for attendees.
+# NTUMUN Conference Web App
 
-These are the key features:
-- Accounts are pre created and delegates are able to log in with a unique username and password, an SQL table stores their info (password hashed)
-- Each account is assigned a role and a council, with one account being the admin account which is allowed to access the /admin route that renders a page with buttons to add or delete from the agenda and annoucements pages. Admins are also able to customise their announcements to target them to only certain roles or councils
-- For other than the admin, users are able to view the agenda and annoucements page, the page is places latest annoucements from the top and splits the agenda by days for easy viewing, the pages refreshes the table every 5 seconds , allowing delegates to view latest updates without refreshing the page
-- Security features: Users able to view only annoucements directed at them, they will be redirected to homepage if they type /admin in their link. There is also a function that checks if the person is the admin account which enables this
+A full-stack web application built for Nanyang Technological University's Model United Nations (NTUMUN). It gives delegates and attendees a centralized hub for live event information while enabling Secretariat members to push timely updates with minimal friction.
 
-Database file and certain files not included for privacy reasons
+## Key Features
 
+* **Secure Account Management:** Pre-created delegate accounts stored in an SQL database with hashed passwords. Each account is assigned a specific role and council, alongside a dedicated admin account.
+* **Admin Dashboard (`/admin`):** Enables the admin to add or delete agenda items and announcements. Announcements can be customized and targeted to specific roles or councils.
+* **Real-Time Delegate View:** Displays announcements from newest to oldest and organizes the conference agenda by day for easy navigation. The interface refreshes table data every 5 seconds, ensuring delegates receive live updates without manually reloading the page.
+* **Role-Based Access Control:** Server-side checks verify admin privileges before granting access to `/admin`, automatically redirecting unauthorized users back to the homepage. Delegates only see announcements relevant to their assigned role or council.
+
+> **Note:** The database and selected configuration files are excluded from this repository for privacy and security reasons.
