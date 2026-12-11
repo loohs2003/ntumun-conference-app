@@ -1,0 +1,30 @@
+<script>
+    async function refresh() {
+        if (document.hidden) return;
+        const response = await fetch("/agenda/row");
+        if (!response.ok || response.redirected) return;
+        const html = await response.text();
+        document.getElementById("agendalist").innerHTML = html;
+    }
+    setInterval(refresh, 5000);
+</script>
+<!-- Javascript developed with guidance from claude ai-->
+
+
+ <div class="section">
+
+    {% for agenda in agenda %}
+        {% if loop.first or agenda.day != loop.previtem.day %}
+            <h2 class="day-heading">{{ agenda.THEday }}</h2>
+        {% endif %}
+            <div class="session">
+
+                <div class="session-info">
+                    <div class="session-time" >{{ agenda.start_time }}</div>
+                    <div class="session-place">{{ agenda.location }}</div>
+
+            </div>
+                <div class="session-title"  style="font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 1px; margin-top: 7px" >{{ agenda.title }}</div>
+    </div>
+    {% endfor %}
+</div>

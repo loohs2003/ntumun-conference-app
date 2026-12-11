@@ -1,0 +1,306 @@
+
+.banner-name,
+.banner-date {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1;
+    color: #e2b025;
+
+}
+/* Most CSS developed with guidance from claude ai with specific instructons given by me, implementation guidance only from AI . however edits to CSS made by me to make it custom */
+
+
+.banner {
+    display: flex;
+    align-items: center;   /* line the two boxes up vertically */
+    gap: 16px;             /* space between name and date */
+}
+
+nav.navbar {
+    background-color: rgba(18, 57, 111, 0.7);
+    border-bottom: 4px solid #0B0B45;
+    padding: 12px 24px;
+    position: absolute (stays at the top while you scroll)
+    top: 0
+}
+
+.banner-name2,
+.banner-date2 {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 1500;
+    text-transform: uppercase;
+    line-height: 1;
+    color: #FFFFFF;
+
+}
+
+.btn-gold {
+    background-color: #e2b025;   /* your gold hex, e.g. the #e2b025 from before */
+    color: #000000;              /* dark text: your navy hex */
+    padding: 14px 28px;     /* up/down, then left/right, in px (try 14px 28px) */
+    border-radius: 8px;      /* rounded corners in px (try 8px) */
+    font-weight: 700;        /* bold is 700 */
+    display: inline-block;            /* lets padding work on a link: inline-block */
+}
+
+.box {
+    background-image: url('/static/agenda.jpg');
+    background-size: cover;
+    background-position: top;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 450px;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    color: white;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    flex-wrap: wrap;
+}
+
+.box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15,42,79,0.9), rgba(15,42,79,0) 70%);
+}
+
+.tile-text { position: relative; }
+
+.box2 {
+    background-image: url('/static/annoucements.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 450px;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    color: white;
+    text-decoration: none;
+    position: relative;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+
+
+.box2::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15,42,79,0.9), rgba(15,42,79,0) 70%);
+}
+
+.tile-text2 { position: relative; }
+
+.container {
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px; /* Adds space between the two elements */
+}
+
+body {
+    background-color: #f3f6fb;
+}
+
+.box3 {
+    background-image: url('/static/socials.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 16px;
+    width: 600px;
+    height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    color: white;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+}
+
+
+
+.box3::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15,42,79,0.9), rgba(15,42,79,0) 70%);
+}
+
+.tile-text3 { position: relative; }
+
+.boxes {
+  display: block;
+}
+
+.section {
+    padding-bottom: 2rem;
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+    padding-top: 1rem;
+
+}
+
+.agenda-hero {
+    background-image: url('/static/agenda2.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 320px;
+    position: relative;                 /* for the dark layer */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;          /* text at the bottom */
+    color: white;
+    text-align: left;
+    padding-left: 40px;           /* use your hero's class name */
+    margin-top: -3rem;
+    align-items: flex-start;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+}
+
+.agenda-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15,42,79,0.9), rgba(15,42,79,0.1) 45%);
+}
+
+.hero-text { position: relative; }
+
+
+.session {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 24px;
+    padding: 24px;                  /* space inside the card */
+    margin-bottom: 16px;            /* space between cards */
+    background-color: #ffffff;      /* the card colour */
+    border-radius: 16px;            /* rounded corners */
+    text-align: left;
+}
+
+@media (max-width: 600px) {
+    .session {
+        grid-template-columns: 1fr;
+
+    }
+}
+
+.session-time  { font-weight: 700; }
+.session-place { color: #6b7790; }
+.session-title { font-size: 1.3rem; }
+
+.day-heading {
+    margin-top: 40px;
+    display: flex;
+    justify-content: flex-start;
+
+
+
+}
+
+.annou-hero {
+    background-image: url('/static/annoucements.jpg');
+    background-size: cover;
+    background-position: center 60%;
+    min-height: 320px;
+    position: relative;                 /* for the dark layer */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;          /* text at the bottom */
+    color: white;
+    text-align: left;
+    padding-left: 40px;           /* use your hero's class name */
+    margin-top: -3rem;
+    align-items: flex-start;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+}
+
+.annou-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15,42,79,0.9), rgba(15,42,79,0.1) 45%);
+}
+
+.hero-text2 { position: relative; }
+
+.announcement {
+    background-color: #ffffff;
+    border-left: 6px solid #12396f;
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.announcement-title {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1.2rem;
+    margin: 0;
+    color: #12396f
+}
+
+.announcement-message {
+    margin: 10px 0;
+    line-height: 1.5;
+    color: #000000
+}
+
+.announcement-time {
+    color: #000000 ;
+}
+
+.tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+
+.tag-important {
+    background-color: #f28c28;
+    color: #ffffff;
+}
+
+.announcement.important {
+    border-left-color: #f28c28;
+}
+
+
+.announce-form {
+    display: flex;
+    flex-wrap: wrap;        /* drops to the next line on narrow screens */
+    gap: 12px;
+    align-items: flex-end;  /* keeps the button level with the fields */
+}
+
+.field {
+    display: flex;
+    flex-direction: column; /* label above the field */
+    gap: 4px;
+    text-align: left;
+}
+
+.field label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #12396f;
+}

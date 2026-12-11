@@ -1,0 +1,111 @@
+{% extends "layout2.html" %}
+
+{% block title %}
+    Agenda
+{% endblock %}
+
+{% block main %}
+
+<h2 style="margin-bottom: 20px;"> Add to agenda</h2>
+                 <form action="/admin" method="POST">
+                    <div class="field" style="margin-bottom: 10px;">
+                    <label for="title">Event Name:</label>
+                        <input name="title" placeholder = "Event name" type = "text">
+                    </div>
+                    <div class="field" style="margin-bottom: 10px;">
+                    <label for="day">Day (format: YYYY-MM-DD) - Dashes required </label>
+                        <input name="day" placeholder = "Day (eg. 2027-03-20 )" type = "Text">
+                    </div>
+                    <div class="field" style="margin-bottom: 10px;">
+                    <label for="location">Location</label>
+                        <input name="location" placeholder = "Location" type = "Text">
+                    </div>
+                    <div class="field" style="margin-bottom: 10px;">
+                    <label for="Start_time">Start Time</label>
+                        <input name="Start_time" placeholder = "Start Time (eg. 09:45)" type = "Text">
+                    </div>
+                    <button class="btn-gold" type = "submit" style="margin-bottom: 40px;" name="action" value="add" style="margin-top: 20px;" >Add to agenda</button>
+                 </form>
+
+                     <form action="/admin" method="post">
+<h2>          </h2>
+
+<h2> Delete from Agenda</h2>
+<div>
+                        <form action="/admin" method="POST">
+        <select name="titledel" placeholder="title to delete" type="Text">
+        {% for agenda in agenda %}
+                    <option value = "{{agenda.id}}" >{{agenda.day}} {{agenda.start_time}} {{agenda.title}}</option>
+            {% endfor %}
+            </select>
+</div>
+<div>
+        <button class="btn-gold" type="submit" name="action" value="Delete" style="margin-top: 10px;">Delete</button>
+    </form>
+    </div>
+
+<!--------------------------------------------------------->
+
+<h2>                                    </h2>
+<h2>                                     </h2>
+<h2>                                         </h2>
+
+<h2 style="margin-top: 100px;" > Add to annoucements</h2>
+                    <form action="/admin" method="POST">
+                        <div class="field" style="margin-bottom: 10px;">
+                    <label for="ANNOtitle">Title:</label>
+                    <input name="ANNOtitle" placeholder = "Title" type = "text">
+                        </div>
+                        <div class="field" style="margin-bottom: 10px;">
+                    <label for="ANNOmessage">Message:</label>
+                    <input name="ANNOmessage" placeholder = "Message" type = "text">
+                        </div>
+                    <div class="field" style="margin-bottom: 10px;">
+                    <label for="importance">Importance level:</label>
+                    <select name="importance">
+                        <option value="normal">Normal</option>
+                        <option value="important">Important</option>
+                    </select>
+                    </div>
+                    <div class="field" style="margin-bottom: 10px;">
+                    <label for="target_role">Announce to (role):</label>
+                    <select name="target_role">
+                        <option value="All">All</option>
+                        <option value="delegate">Delegate</option>
+                        <option value="chairs">Chairs</option>
+                        <option value="notepasser">Notepasser</option>
+                    </select>
+                    <div class="field" style="margin-bottom: 10px;">
+                    <label for="target_council">Announce to (council):</label>
+                    <select name="target_council">
+                        <option value="All">All</option>
+                        <option value="UNSC">UNSC</option>
+                        <option value="APSC">APSC</option>
+                    </select>
+                </div>
+
+
+
+
+                    <button type = "submit" name="action" value="AddAnnouce" class="btn-gold"  style="margin-bottom: 50px;">Add to annoucements</button>
+                 </form>
+
+                 <!----------------->
+<h2>                       </h2>
+<h2>                           </h2>
+
+<h2> Delete from Announcements</h2>
+                 <form action="/admin" method="POST">
+        <select name="announcementsDEL" placeholder="Announcements to delete" type="Text">
+        {% for announcements in announcements %}
+                    <option value = "{{announcements.id}}" >{{announcements.THEday}} {{announcements.title}} {{announcements.message}}</option>
+            {% endfor %}
+            </select>
+        <button class="btn-gold" type="submit" name="action" value="DeleteANNO" style ="margin-top: 10px">Delete</button>
+    </form>
+
+
+{% endblock %}
+
+
+

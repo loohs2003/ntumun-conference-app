@@ -1,0 +1,22 @@
+{% extends "layout2.html" %}
+
+{% block title %}
+    Agenda
+{% endblock %}
+
+{% block main %}
+<section class="agenda-hero">
+    <div class="hero-text">
+        <h1>NTUMUN 2027 Agenda</h1>
+        <P> The agenda for your exciting three days!</P>
+    </div>
+</section>
+
+
+<div id="agendalist">
+    {% include "agendaJAVA.html" %}
+</div>
+
+
+
+{% endblock %}

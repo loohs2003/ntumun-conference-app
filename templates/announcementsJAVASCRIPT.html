@@ -1,0 +1,27 @@
+<script>
+    async function refresh() {
+        if (document.hidden) return;
+        const response = await fetch("/announcements/cards");
+        if (!response.ok || response.redirected) return;
+        const html = await response.text();
+        document.getElementById("announcement-list").innerHTML = html;
+    }
+    setInterval(refresh, 5000);
+</script>
+<!-- Javascript developed with guidance from claude ai-->
+
+
+ <div class="section">
+
+{% for announcements in announcements %}
+<div class="announcement">
+    <h3 class="announcement-title">{{ announcements.title }}</h3>
+    <p class="announcement-message">{{ announcements.message }}</p>
+    <small class="announcement-time"> Annoucement time: {{ announcements.THEday }}</small>
+        {% if announcements.importance == "important" %}
+        <p> </p>
+            <span class="tag tag-important">Important</span>
+        {% endif %}
+</div>
+    {% endfor %}
+</div>

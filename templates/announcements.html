@@ -1,0 +1,20 @@
+{% extends "layout2.html" %}
+
+{% block title %}
+    Agenda
+{% endblock %}
+
+{% block main %}
+<section class="annou-hero">
+    <div class="hero-text2">
+        <h1>NTUMUN 2027 Announcements</h1>
+        <P> Latest announcements will appear at the top</P>
+    </div>
+</section>
+
+<div id="announcement-list">
+    {% include "announcementsJAVASCRIPT.html" %}
+</div>
+
+
+{% endblock %}
